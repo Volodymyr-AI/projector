@@ -1,0 +1,13 @@
+dicom_assets
+3DExports
+target
+config.json
+database.db
+logs/*
+Configuration.cnf
+*.crt
+*.nps
+*.log
+*.bak
+.idea/
+/resources/

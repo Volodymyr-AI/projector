@@ -1,0 +1,55 @@
+main.class=WinRun4JLauncher
+log.level=error
+ini.override=true
+classpath.1=libs\*.jar
+classpath.2=*.jar
+#set ($classpathCounter=3)
+#foreach ($cp in $info.classpaths)
+classpath.${classpathCounter}=$!{cp}
+#set ($classpathCounter=$classpathCounter+1)
+#end
+#if ($info.bundleJre)
+vm.location=${info.jreDirectoryName}\\${info.winConfig.vmLocation}
+#end
+#if (!$info.bundleJre && $info.jreMinVersion)
+vm.version.min=${info.jreMinVersion}
+#end
+#if ($info.useResourcesAsWorkingDir)
+working.directory=.
+#end
+#set ($vmArgsCounter=1)
+#foreach ($vmArg in $info.vmArgs)
+vmarg.${vmArgsCounter}=$!{vmArg}
+#set ($vmArgsCounter=$vmArgsCounter+1)
+#end
+
+service.class=$info.mainClass
+service.id="Sync-Service"
+service.name="Sync Service"
+service.description="$info.description"
+service.controls=stop|shutdown
+service.startup=auto
+
+[ErrorMessages]
+java.not.found="A suitable version of Java could not be found on your system. Please contact ${info.organizationName}."
+java.failed="Java failed to startup successfully. Please contact ${info.organizationName}."
+
+[Sync]
+licenseKey = 
+watchDir =
+scanStartDate = 2025-01-01
+
+ignoreSingleSliceDicom = True
+fileWatcherEnabled = True
+performScanDateCheck = True
+performFinalCheck = True
+aggregatorDelay = 15
+cleanWatchDirectory = False
+wdCleanupStart = 7
+serialProcessingEnabled=False
+maxParallelStudies=1
+
+
+modalityBlacklist = PX|IO|ES
+pathBlacklist = VCaptureSW\ImageOutput\CT\TEMP\|\.task_queue_reconstruction\|\PRJ\
+fileExtensionWhitelist = .dcm
